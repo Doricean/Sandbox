@@ -3,7 +3,6 @@ import logging
 import queue
 import secrets
 from flask import Flask, request, jsonify
-from dispatcher.constant import Language
 from dispatcher.dispatcher import Dispatcher
 from dispatcher.testdata import (
     ensure_testdata,
@@ -37,17 +36,22 @@ def submit(submission_id: str):
     if not secrets.compare_digest(token, SANDBOX_TOKEN):
         logger.debug(f'get invalid token: {token}')
         return 'invalid token', 403
-    # Ensure the testdata is up to data
+    # Ensure the testdata is up to date
     problem_id = request.form.get('problem_id', type=int)
     if problem_id is None:
-        return 'missing problen id', 400
+        return 'missing problem id', 400
     ensure_testdata(problem_id)
-    language = Language(request.form.get('language', type=int))
+
+    # 直接取得後端傳來的整數語言代號
+    language_id = request.form.get('language', type=int)
+    if language_id is None:
+        return 'missing language id', 400
+
     try:
         DISPATCHER.prepare_submission_dir(
             root_dir=SUBMISSION_DIR,
             submission_id=submission_id,
-            meta=get_problem_meta(problem_id, language),
+            meta=get_problem_meta(problem_id, language_id),
             source=request.files['src'],
             testdata=get_problem_root(problem_id),
         )

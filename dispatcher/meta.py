@@ -1,4 +1,3 @@
-from .constant import Language
 from typing import List
 from pydantic import (
     BaseModel,
@@ -16,7 +15,7 @@ class Task(BaseModel):
 
 
 class Meta(BaseModel):
-    language: Language
+    language: int
     tasks: conlist(Task, min_items=1)
 
     @validator('tasks')
@@ -24,3 +23,7 @@ class Meta(BaseModel):
         if sum(t.taskScore for t in v) != 100:
             raise ValueError('sum of scores must be 100')
         return v
+
+    class Config:
+        # 允許後端 meta.json 多出額外欄位（例如未來互動題用的設定）
+        extra = 'ignore'

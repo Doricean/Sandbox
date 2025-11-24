@@ -1,14 +1,24 @@
 {
-	"working_dir": "",
-	"docker_url": "unix://var/run/docker.sock",
-	"lang_id": {
-		"c11": 0,
-		"cpp17": 1,
-		"python3": 2
-	},
-	"image": {
-		"c11": "noj-c-cpp",
-		"cpp17": "noj-c-cpp",
-		"python3": "noj-py3"
-	}
+    "working_dir": "/home/doricean/Normal-OJ/Sandbox/submissions", 
+    "docker_url": "unix://var/run/docker.sock",
+    "languages": {
+        "c11": {
+            "id": 0,
+            "image": "noj-c-cpp",
+            "source_extension": ".c",
+            "compile": true
+        },
+        "cpp17": {
+            "id": 1,
+            "image": "noj-c-cpp",
+            "source_extension": ".cpp",
+            "compile": true
+        },
+        "python3": {
+            "id": 2,
+            "image": "noj-py3",
+            "source_extension": ".py",
+            "compile": false
+        }
+    }
 }
